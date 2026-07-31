@@ -1,0 +1,6 @@
+Django
+apscheduler
+curl_cffi
+beautifulsoup4
+lxml
+django-widget-tweaks

@@ -1,0 +1,11 @@
+{% extends 'scout/base.html' %}
+{% block title %}Saved Search - MachineScout{% endblock %}
+{% block content %}
+<h1>{% if object %}Edit{% else %}New{% endif %} saved search</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Save</button>
+  <a class="btn secondary" href="{% url 'scout:savedsearch_list' %}">Cancel</a>
+</form>
+{% endblock %}

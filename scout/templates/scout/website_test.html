@@ -1,0 +1,32 @@
+{% extends 'scout/base.html' %}
+{% block title %}Test selectors - MachineScout{% endblock %}
+{% block content %}
+<h1>Test selectors: {{ website.name }}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Fetch &amp; extract</button>
+  <a class="btn secondary" href="{% url 'scout:website_list' %}">Back</a>
+</form>
+
+{% if error %}
+  <p style="color:#dc2626">Error fetching/parsing: {{ error }}</p>
+{% endif %}
+
+{% if results is not none %}
+  <h2>{{ results|length }} item(s) extracted</h2>
+  {% if not results %}
+    <p class="muted">No items matched item_selector. Double-check the selector against the page's actual HTML.</p>
+  {% endif %}
+  {% for r in results %}
+  <div class="card">
+    <strong>{{ r.title|default:"(no title extracted)" }}</strong>
+    <div class="muted">
+      {{ r.price|default:"no price" }} · {{ r.location|default:"no location" }}<br>
+      link: {{ r.url|default:"(none)" }}<br>
+      image: {{ r.image_url|default:"(none)" }}
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

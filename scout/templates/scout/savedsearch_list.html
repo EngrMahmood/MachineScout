@@ -1,0 +1,28 @@
+{% extends 'scout/base.html' %}
+{% block title %}Saved Searches - MachineScout{% endblock %}
+{% block content %}
+<h1>Saved Searches</h1>
+<p><a class="btn" href="{% url 'scout:savedsearch_create' %}">+ New saved search</a></p>
+<table>
+  <tr><th>Name</th><th>Keywords</th><th>Websites</th><th>Interval</th><th>Last run</th><th></th></tr>
+  {% for s in saved_searches %}
+  <tr>
+    <td>{{ s.name }}{% if not s.is_active %} <span class="tag">paused</span>{% endif %}</td>
+    <td class="muted">{{ s.keywords }}</td>
+    <td class="muted">{% for w in s.websites.all %}{{ w.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+    <td>{{ s.get_interval_hours_display }}</td>
+    <td class="muted">{{ s.last_run_at|date:"Y-m-d H:i"|default:"never" }}</td>
+    <td>
+      <form method="post" action="{% url 'scout:savedsearch_run' s.pk %}" style="display:inline">
+        {% csrf_token %}<button class="btn" type="submit">run now</button>
+      </form>
+      <a href="{% url 'scout:savedsearch_edit' s.pk %}">edit</a> ·
+      <a href="{% url 'scout:savedsearch_delete' s.pk %}">delete</a> ·
+      <a href="{% url 'scout:dashboard' %}?search={{ s.pk }}">results</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6" class="muted">No saved searches yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'scout/base.html' %}
+{% block title %}Dashboard - MachineScout{% endblock %}
+{% block content %}
+<h1>Matches</h1>
+
+<form class="filters" method="get">
+  <select name="search" onchange="this.form.submit()">
+    <option value="">All saved searches</option>
+    {% for s in saved_searches %}
+      <option value="{{ s.id }}" {% if selected_search == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="show" onchange="this.form.submit()">
+    <option value="new" {% if show == 'new' %}selected{% endif %}>New (unseen)</option>
+    <option value="active" {% if show == 'active' %}selected{% endif %}>Currently active</option>
+    <option value="all" {% if show == 'all' %}selected{% endif %}>All (incl. removed)</option>
+  </select>
+</form>
+
+{% if not listings %}
+  <p class="muted">No listings yet. Add a website, create a saved search, and run it.</p>
+{% endif %}
+
+{% for listing in listings %}
+<div class="card">
+  <strong><a href="{{ listing.url }}" target="_blank" rel="noopener">{{ listing.title }}</a></strong>
+  {% if not listing.is_active %}<span class="tag">removed from source</span>{% endif %}
+  <div class="muted">
+    {{ listing.website.name }} · {{ listing.saved_search.name }}
+    {% if listing.price %} · {{ listing.price }}{% endif %}
+    {% if listing.location %} · {{ listing.location }}{% endif %}
+    · first seen {{ listing.first_seen|date:"Y-m-d H:i" }}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

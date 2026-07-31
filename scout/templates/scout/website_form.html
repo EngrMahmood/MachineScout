@@ -1,0 +1,18 @@
+{% extends 'scout/base.html' %}
+{% block title %}Website - MachineScout{% endblock %}
+{% block content %}
+<h1>{% if object %}Edit{% else %}Add{% endif %} website</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Save</button>
+  <a class="btn secondary" href="{% url 'scout:website_list' %}">Cancel</a>
+</form>
+<p class="muted">
+  Tip: use your browser's "Inspect Element" on a search results page to find the
+  CSS selector for one listing card (item_selector), then the selectors for its
+  title/price/link/image/location relative to that card. Save the site here first,
+  then use "test" from the website list to check the selectors against a live page
+  before creating a saved search.
+</p>
+{% endblock %}

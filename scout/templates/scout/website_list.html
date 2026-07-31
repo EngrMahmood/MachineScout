@@ -1,0 +1,23 @@
+{% extends 'scout/base.html' %}
+{% block title %}Websites - MachineScout{% endblock %}
+{% block content %}
+<h1>Websites</h1>
+<p><a class="btn" href="{% url 'scout:website_create' %}">+ Add website</a></p>
+<table>
+  <tr><th>Name</th><th>Search URL template</th><th>Status</th><th></th></tr>
+  {% for w in websites %}
+  <tr>
+    <td>{{ w.name }}</td>
+    <td class="muted">{{ w.search_url_template }}</td>
+    <td>{% if w.is_active %}active{% else %}disabled{% endif %}</td>
+    <td>
+      <a href="{% url 'scout:website_test' w.pk %}">test</a> ·
+      <a href="{% url 'scout:website_edit' w.pk %}">edit</a> ·
+      <a href="{% url 'scout:website_delete' w.pk %}">delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4" class="muted">No websites yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
